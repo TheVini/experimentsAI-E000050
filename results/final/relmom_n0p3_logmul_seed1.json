@@ -1,0 +1,18 @@
+{
+ "task": "relmom",
+ "noise": 0.3,
+ "arm": "logmul",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.005212656337627299,
+  "weight_decay": 6.72357304652381e-06,
+  "head_init_mult": 0.1012778962575072,
+  "one_minus_beta2": 0.0059221535852577575
+ },
+ "val_nrmse": 0.30185967683792114,
+ "test_nrmse": 0.024374239146709442,
+ "train_seconds": 3.0498007029818837,
+ "diverged": false,
+ "params": 4421
+}

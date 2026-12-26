@@ -1,0 +1,9 @@
+arm: wav
+head_init_mult: 0.48103422820148456
+lr: 0.0011024210738647096
+median_val_nrmse: 0.328687459230423
+noise: 0.3
+one_minus_beta2: 0.001850753555435677
+task: coulomb
+val_nrmse: 0.31217120091120404
+weight_decay: 0.009318711661990069

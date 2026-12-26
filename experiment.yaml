@@ -1,0 +1,174 @@
+id: E000050
+title: Do the Wav-KAN and the log-domain network lose their advantage over an MLP when the training labels are noisy? A label-noise
+  sweep on four closed-form formulas with an augmented MLP control
+slug: noise-sweep-formulas
+status: concluded
+derived_from: E000012
+techniques:
+- label-noise sweep
+- Wav-KAN (Mexican hat)
+- log-domain multiplicative layer
+- MLP with input-noise augmentation
+- AdamW
+- independent tuning draws per cell
+- interaction test with Holm
+references:
+- title: KAN robustness as implicit regularization in noisy classification (arXiv:2605.29039), found in the 2026-12-26 search
+  url: https://arxiv.org/abs/2605.29039
+  reason: a weight-decayed or augmented MLP closes the KAN robustness gap in a classification study with input-feature noise;
+    motivates the augmented-MLP control; no label noise, no regression
+- title: KAN versus MLP on Irregular or Noisy Functions (arXiv:2408.07906), found in the 2026-12-26 search
+  url: https://arxiv.org/abs/2408.07906
+  reason: compares KAN and MLP on noisy functions; the snippet shows no quantitative results and no regularisation-matched
+    baselines
+- title: Modeling Nonlinear Feature Interactions with Product-Unit Residual Networks (arXiv:2606.06861), found in the 2026-12-26
+    search
+  url: https://arxiv.org/abs/2606.06861
+  reason: product units in log-domain form for regression with multiplicative interactions; noisy-data behaviour not confirmed
+    from the snippet
+- title: E000012, E000019, E000026-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000012
+  reason: 'parents: the Wav-KAN and log-domain advantages on closed-form formulas'
+fields:
+- regression
+- Kolmogorov-Arnold networks
+hypothesis:
+  h1: 'On the closed-form formulas gauss, relmom, coulomb and planck (5 000 training points, networks of about 4.5k parameters,
+    full-batch AdamW, 1 500 steps, each (formula, noise level, arm) tuned with 12 independent trials of 3 tuning seeds, 10
+    final seeds with new inputs and new noise), the advantage of the Wav-KAN and of the log-domain network over the plain
+    MLP shrinks by more than 25% when Gaussian label noise with standard deviation equal to the target standard deviation
+    is added: R_A(1.0)/R_A(0) > 1.25 (interaction on log test nRMSE against the clean target, one-sided Welch, Holm over the
+    8 cells), in at least 6 of the 8 (formula, arm) cells.'
+  h0: The shrinkage is shown in fewer than 6 of the 8 cells.
+  preregistered_on: '2026-12-26'
+  preregistered_commit: 59a0021a
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- label noise
+- Wav-KAN
+- log-domain layer
+- regularisation control
+pros:
+- 'Pre-registered sweep with equal tuning per cell (48 cells, 12 independent trials of 3 tuning seeds each) and 10 final seeds
+  that redraw inputs and noise, tested with an interaction contrast and Holm over 8 cells: all 8 cells show a shrinkage of
+  more than 25% with large effects (R(1.0)/R(0) from 1.60 to 10.9)'
+- 'Shows that the advantage of two structured architectures reverses under label noise: at noise equal to the target standard
+  deviation the Wav-KAN is 2.0 to 6.1 times and the log-domain network up to 1.85 times worse than the MLP on the clean target,
+  which the clean-data experiments of this repository could not show'
+- Includes a regularisation control (input-noise augmented MLP) and weight decay tuned in every arm, so the result is not
+  a one-sided tuning artefact of the baseline; the control is no better than the plain MLP at noise 1.0 (0.98 to 1.63)
+cons:
+- Four smooth closed-form formulas with 2 to 3 inputs, networks of about 4.5k parameters, full-batch AdamW for 1 500 steps
+  without early stopping, one Wav-KAN wavelet, 5 000 training points; the real tabular datasets are not used, so nothing is
+  said about California Housing or Diabetes
+- The pre-registered ratio rule is satisfied in 3 cells by an already worse ratio and with a very small clean-data error of
+  the denominator (R(0) as low as 0.18), so the interaction ratios (up to 10.9) exaggerate the size of a shrinkage; the direct
+  comparison at noise 1.0 is the more informative number
+- At noise 1.0 the validation score is dominated by the noise (about 1.00 for every arm, 1 000 points), so tuning is weak
+  there; and without early stopping a network that can fit the noise is penalised, so a Wav-KAN with early stopping or stronger
+  regularisation was not tested; the augmented MLP is one regulariser only
+potential_benefits: 'A caution for noisy regression: do not expect the closed-form-formula advantage of a Wav-KAN (and, to
+  a smaller degree, of a log-domain layer) to survive label noise; with noise as large as the signal the plain MLP was better
+  or tied on all four formulas'
+conclusion: 'H1 is supported by the pre-registered rule, and the result is stronger than the rule says: label noise does not
+  just shrink the advantage of the Wav-KAN and of the log-domain network over the MLP, it reverses it. The interaction R_A(1.0)/R_A(0)
+  is above 1.25 in all 8 (formula, arm) cells (Holm p between 1e-23 and 0.013; ratios from 1.60 to 10.9), but 3 of those cells
+  had no clean-data advantage to lose (at noise 0 the ratio to the MLP was already above 1 for the Wav-KAN on coulomb, 3.03,
+  and planck, 1.59, and for the log-domain network on coulomb, 1.14), so there the rule is met by a worsening of an already
+  worse ratio. Where the advantage existed at noise 0 (Wav-KAN gauss 0.18 and relmom 0.34; log-domain gauss 0.37, relmom 0.31,
+  planck 0.74), it is gone at noise 0.3 in 4 of 5 cases (ratios 1.49, 2.85, 0.94, 1.15, 1.17) and at noise 1.0 in all 5 (2.01,
+  3.48, 0.98 [0.89, 1.08], 1.16 [1.00, 1.34], 1.19 [1.04, 1.36]). At noise 1.0 the Wav-KAN has 2.0 to 6.1 times the MLP''s
+  test error on the clean target on all four formulas (nRMSE 0.19 to 0.44 against 0.06 to 0.10), and the log-domain network
+  is at best tied with the MLP (gauss 0.98) and otherwise 1.16 to 1.85 times worse; in no cell is a KAN-type arm shown better
+  than the MLP at noise 1.0. The MLP with input-noise augmentation, the pre-registered regularisation control, is not better
+  than the plain MLP at noise 1.0 (ratios 0.98, 1.03, 1.63 and 1.00) and is worse on the clean data, so this control does
+  not explain or remove the effect; weight decay was tuned in every arm. The expectation written before the run (shrinkage
+  in most cells, the log-domain network shrinking most, the Wav-KAN possibly still better at noise 1.0) was right on H1 and
+  wrong on the last point: the Wav-KAN shrinks most and ends worst. No run diverged (480 final runs).'
+abstract: 'Wavelet KAN and log-domain (product-unit) layers beat a parameter-matched MLP on noise-free closed-form formulas,
+  but real data are noisy and KAN robustness has been attributed to implicit regularisation. We swept Gaussian label noise
+  (0, 0.3 and 1.0 times the target standard deviation) on four formulas, with an MLP, an input-noise-augmented MLP, a Wav-KAN
+  and a log-domain network, each cell tuned with 12 independent trials of 3 seeds and scored on 10 fresh draws against the
+  clean target. The advantage over the MLP shrinks by more than 25% in all 8 pre-registered cells (Holm p <= 0.013), and in
+  fact reverses: at noise 1.0 the Wav-KAN has 2.0 to 6.1 times the MLP''s error on every formula and the log-domain network
+  is tied at best (0.98) and otherwise up to 1.85 times worse; the augmented MLP does not help. Scope is four formulas, 4.5k-parameter
+  networks and no early stopping.'
+concluded_on: '2026-12-26'
+findings:
+- id: F-191
+  kind: positive
+  statement: 'Label noise reverses the clean-data advantage of structured regression networks on closed-form formulas: the
+    ratio of the Wav-KAN''s test nRMSE to the MLP''s rises from 0.18 to 3.03 at noise 0 to 2.01 to 6.11 at noise 1.0 (noise
+    sd equal to the target sd; 4 formulas, 10 seeds, equal tuning per cell, interaction R(1.0)/R(0) > 1.25 in 8 of 8 cells
+    with Holm p <= 0.013), and the log-domain network''s from 0.31 to 1.14 to 0.98 to 1.85; in no cell is a KAN-type arm shown
+    better than the MLP at noise 1.0.'
+- id: F-192
+  kind: 'null'
+  statement: An MLP trained with tuned input-noise augmentation is not better than the plain MLP at label noise 1.0 (nRMSE
+    ratios 0.98 [0.90, 1.07], 1.03 [0.89, 1.20], 1.63 [1.40, 1.89] and 1.00 [0.88, 1.13] on gauss, relmom, coulomb and planck)
+    and is worse on noise-free data on all four formulas (gauss only marginally), so input-noise augmentation does not explain or remove the noise sensitivity
+    of the Wav-KAN in this setup.
+ers:
+  conclusion:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found a classification study that attributes KAN robustness to implicit
+        regularisation and a KAN-versus-MLP study on noisy functions without quantitative results, and product-unit work without
+        noise tests, but no label-noise sweep of wavelet-KAN or log-domain layers with a regularisation-matched MLP on regression
+        formulas: a noise sweep of a known kind in a combination the searches did not find.'
+      E: Effects are large and the pre-registered interaction is confirmed in 8 of 8 cells with Holm p <= 0.013 and 10 seeds,
+        with fresh inputs and noise per seed, four tasks and a regularisation control; the evidence is limited to synthetic
+        closed-form formulas with small networks and no early stopping, the ratio rule is met in 3 cells by an already worse
+        ratio, and tuning at noise 1.0 is weak.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 59a0021a); one-command script; the formulas
+        are generated in code (no download); 02:47:07 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on small regression networks; no application.'
+      A: A practical caution for choosing wavelet-KAN or log-domain layers for noisy tabular targets (the MLP was better or
+        tied at noise 1.0 on all four formulas), but on synthetic formulas with small networks and without early stopping,
+        so it is a hint for a design, not a validated rule.
+      C: KAN robustness to noise and implicit regularisation are active topics in the 2026 papers returned by the searches.
+    search_queries:
+    - Kolmogorov-Arnold networks robustness to label noise noisy regression compared with MLP implicit regularization
+    - product unit networks multiplicative neurons log-domain layer noisy data overfitting regression physics formulas versus
+      MLP
+  last_commit:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found a classification study that attributes KAN robustness to implicit
+        regularisation and a KAN-versus-MLP study on noisy functions without quantitative results, and product-unit work without
+        noise tests, but no label-noise sweep of wavelet-KAN or log-domain layers with a regularisation-matched MLP on regression
+        formulas: a noise sweep of a known kind in a combination the searches did not find.'
+      E: Effects are large and the pre-registered interaction is confirmed in 8 of 8 cells with Holm p <= 0.013 and 10 seeds,
+        with fresh inputs and noise per seed, four tasks and a regularisation control; the evidence is limited to synthetic
+        closed-form formulas with small networks and no early stopping, the ratio rule is met in 3 cells by an already worse
+        ratio, and tuning at noise 1.0 is weak.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 59a0021a); one-command script; the formulas
+        are generated in code (no download); 02:47:07 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on small regression networks; no application.'
+      A: A practical caution for choosing wavelet-KAN or log-domain layers for noisy tabular targets (the MLP was better or
+        tied at noise 1.0 on all four formulas), but on synthetic formulas with small networks and without early stopping,
+        so it is a hint for a design, not a validated rule.
+      C: KAN robustness to noise and implicit regularisation are active topics in the 2026 papers returned by the searches.
+    search_queries:
+    - Kolmogorov-Arnold networks robustness to label noise noisy regression compared with MLP implicit regularization
+    - product unit networks multiplicative neurons log-domain layer noisy data overfitting regression physics formulas versus
+      MLP

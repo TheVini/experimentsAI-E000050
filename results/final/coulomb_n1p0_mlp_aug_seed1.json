@@ -1,0 +1,19 @@
+{
+ "task": "coulomb",
+ "noise": 1.0,
+ "arm": "mlp_aug",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.0018462955603501332,
+  "weight_decay": 0.00029262923010721126,
+  "head_init_mult": 0.44022092264269697,
+  "one_minus_beta2": 0.001529480272655755,
+  "input_noise": 0.06432507483434854
+ },
+ "val_nrmse": 1.0226792097091675,
+ "test_nrmse": 0.12366779148578644,
+ "train_seconds": 2.2925517130061053,
+ "diverged": false,
+ "params": 4481
+}

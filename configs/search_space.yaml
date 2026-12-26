@@ -1,0 +1,23 @@
+# E000050. Label-noise sweep on four closed-form formulas for the MLP, an MLP with input-noise augmentation, the Wav-KAN and the log-domain network.
+# Protocol of E000026-r2 / E000098: 12 INDEPENDENT random-search trials per (task, noise, arm) (own random stream), each trained with 3 tuning seeds (score = mean validation nRMSE; the
+# validation targets carry the same noise as the training targets), the same 1500 full-batch steps as the final runs, AdamW, fp32.
+sampler_seed: 20261250
+n_trials: 12
+steps: 1500
+tune_seeds: [1000, 1001, 1002]
+tune_data_seed: 777
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]       # model seed; seed s also uses data seed final_data_seed_base + s (new inputs, new noise)
+final_data_seed_base: 100
+tasks: [gauss, relmom, coulomb, planck]
+noise: [0.0, 0.3, 1.0]                            # label-noise standard deviation in units of the target standard deviation (fixed before any run)
+space:                                            # log-uniform ranges [low, high]
+  lr: [1.0e-3, 3.0e-2]
+  weight_decay: [1.0e-6, 1.0e-2]
+  head_init_mult: [0.1, 3.0]
+  one_minus_beta2: [1.0e-3, 1.0e-1]
+  input_noise: [1.0e-2, 3.0e-1]                   # only the mlp_aug arm: std of Gaussian noise added to the inputs (scaled to [-1, 1]) at every training step
+arms:
+  mlp: "MLP, 2 hidden layers width 64 (SiLU), about 4.5-5k parameters, AdamW, 4 tuned hyperparameters"
+  mlp_aug: "the same MLP with Gaussian input-noise augmentation at every step (5 tuned hyperparameters, the fifth is the augmentation strength)"
+  wav: "Wav-KAN (Mexican hat), 2 layers, width matched to the MLP parameter count, AdamW"
+  logmul: "MLP whose first hidden layer is the log-domain multiplicative layer of E000019, AdamW"

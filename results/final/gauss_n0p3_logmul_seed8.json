@@ -1,0 +1,18 @@
+{
+ "task": "gauss",
+ "noise": 0.3,
+ "arm": "logmul",
+ "seed": 8,
+ "data_seed": 108,
+ "cfg": {
+  "lr": 0.011341599467086747,
+  "weight_decay": 0.0011677795083459648,
+  "head_init_mult": 0.6014918685741797,
+  "one_minus_beta2": 0.04408577602478441
+ },
+ "val_nrmse": 0.29115334153175354,
+ "test_nrmse": 0.029071735218167305,
+ "train_seconds": 3.1383426959801,
+ "diverged": false,
+ "params": 4421
+}

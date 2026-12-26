@@ -1,0 +1,20 @@
+{
+  "title": "E000050: Do the Wav-KAN and the log-domain network lose their advantage over an MLP when the training labels are noisy? A label-noise sweep on four closed-form formulas with an augmented MLP control",
+  "upload_type": "dataset",
+  "description": "Wavelet KAN and log-domain (product-unit) layers beat a parameter-matched MLP on noise-free closed-form formulas, but real data are noisy and KAN robustness has been attributed to implicit regularisation. We swept Gaussian label noise (0, 0.3 and 1.0 times the target standard deviation) on four formulas, with an MLP, an input-noise-augmented MLP, a Wav-KAN and a log-domain network, each cell tuned with 12 independent trials of 3 seeds and scored on 10 fresh draws against the clean target. The advantage over the MLP shrinks by more than 25% in all 8 pre-registered cells (Holm p <= 0.013), and in fact reverses: at noise 1.0 the Wav-KAN has 2.0 to 6.1 times the MLP's error on every formula and the log-domain network is tied at best (0.98) and otherwise up to 1.85 times worse; the augmented MLP does not help. Scope is four formulas, 4.5k-parameter networks and no early stopping. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "label noise",
+    "Wav-KAN",
+    "log-domain layer",
+    "regularisation control"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26"
+}

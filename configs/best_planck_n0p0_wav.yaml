@@ -1,0 +1,9 @@
+arm: wav
+head_init_mult: 1.0870094026338466
+lr: 0.006002092542666587
+median_val_nrmse: 0.0035653438729544478
+noise: 0.0
+one_minus_beta2: 0.08155240581263087
+task: planck
+val_nrmse: 0.002154397079721093
+weight_decay: 1.0057539690072777e-06

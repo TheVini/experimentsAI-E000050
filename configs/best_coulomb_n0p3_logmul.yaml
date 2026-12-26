@@ -1,0 +1,9 @@
+arm: logmul
+head_init_mult: 0.2045870822887444
+lr: 0.0026984147942636905
+median_val_nrmse: 0.30087045828501385
+noise: 0.3
+one_minus_beta2: 0.0021624732997215347
+task: coulomb
+val_nrmse: 0.3001341422398885
+weight_decay: 0.0014539281683052404

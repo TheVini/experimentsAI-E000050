@@ -1,0 +1,17 @@
+[project]
+name = "e050-noise-sweep-formulas"
+version = "0.1.0"
+description = "ExperimentsAI E000050: label-noise sweep on closed-form formulas for Wav-KAN and log-domain layers"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

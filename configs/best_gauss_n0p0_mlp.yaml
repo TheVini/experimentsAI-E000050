@@ -1,0 +1,9 @@
+arm: mlp
+head_init_mult: 2.166153315011507
+lr: 0.022265670552632063
+median_val_nrmse: 0.02644883779187997
+noise: 0.0
+one_minus_beta2: 0.008937434899704241
+task: gauss
+val_nrmse: 0.010309013848503431
+weight_decay: 0.004823918822353269

@@ -1,0 +1,19 @@
+{
+ "task": "planck",
+ "noise": 0.3,
+ "arm": "mlp_aug",
+ "seed": 3,
+ "data_seed": 103,
+ "cfg": {
+  "lr": 0.016910824118589886,
+  "weight_decay": 2.2538365854374258e-05,
+  "head_init_mult": 0.21096730731332344,
+  "one_minus_beta2": 0.0022536196445225687,
+  "input_noise": 0.049225589642973376
+ },
+ "val_nrmse": 0.3017844557762146,
+ "test_nrmse": 0.020506132394075394,
+ "train_seconds": 1.927023078984348,
+ "diverged": false,
+ "params": 4417
+}
